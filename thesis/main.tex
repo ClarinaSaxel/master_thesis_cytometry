@@ -16,6 +16,19 @@
 \usepackage{mathtools}
 \usepackage{dsfont}
 
+\newtheoremstyle{mydefinition}
+  {10pt} % space above the definition
+  {10pt} % space below the definition
+  {} % font of the body (empty means standard)
+  {0pt} % no indentation
+  {\bfseries} % font of the header
+  {.} % punctuation after the header
+  { } % space after the header
+  {} % header specification (empty means standard)
+
+\theoremstyle{mydefinition}
+\newtheorem{definition}{Definition}
+
 % =======================================================================================
 %	Figures
 % =======================================================================================
@@ -69,6 +82,9 @@
 \input{chapters/abstract}
 
 \tableofcontents
+
+\clearpage
+\pagenumbering{arabic}
 
 \chapter{Introduction}
 \input{chapters/introduction}

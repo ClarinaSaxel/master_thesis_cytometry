@@ -1,61 +1,67 @@
 \section{Chronic Myelogenous Leukemia}
 
 In the human body, blood cells evolve from stem cells which are produced in the bone marrow.
-If there is an uncontrolled growth of blood cells, this is categorized as a cancer called leukemia.
-Why is this quick and uncontrolled growth a bad thing??
-There are acute and chronic variants of leukemia, where in the latter relatively mature defective cells are accumulating over months and years whereas the former produces big numbers of immature blood cells very quickly.
-Chronic cancer is therefore not progressing and spreading as rapidly as the acute variants which require immediate treatment.
-Myelogenous means originating from the bown marrow, as opposed to lymphocytic variants arising from a certain cell type.
-The focus of this work is \gls{cml}.
-A defect on the 22nd chromosome, then called Philadelphia chromosome, induces production of the protein/gene BCR::ABL1 which in turn increases the formation of unregular blood cells from the bone marrow.
-Why that chromosome change occurs is thus far not known.
-CML is one of the more treatable cancers with a 90 \% 5-year survival rate thanks to effective treatment.
+An uncontrolled growth of blood cells is categorized as a cancer called leukemia.
+This excessive formation can then block the production of normally functioning blood cells needed in the body, leading to anemia and further health issues.
 
-Cause for the cancer is a chromosomal translocation in the majority of patients.
+There are acute and chronic variants of leukemia.
+In the latter, relatively mature defective cells are accumulating over months and years whereas the former produces big numbers of immature blood cells very quickly.
+Chronic cancer is therefore not progressing and spreading as rapidly as the acute variants which require immediate treatment.
+
+Myelogenous means originating from the bone marrow, as opposed to lymphocytic variants arising from a certain cell type.
+The focus of this work is \gls{cml}.
+
+A chromosomal translocation is observed in over 90 \% of patients with the cancer~\cite{10.1001/jama.2025.0220}.
 The 9th chromosome has a gene called \gls{abl1}, whereas the 22nd chromosome has a gene called \gls{bcr}.
 If part of the former gene breaks off and attaches to the latter gene, the 22nd chromosome is then called the Philadelphia chromosome.
-It leads to enhanced tyrosine kinase activity which in turn can lead to the uncontrolled growth of immature white blood cells.
-Therefore, it is an important biomarker in cancer patients.
+The resulting fusion gene is known as BCR::ABL1, classified as an oncogene with the potential to cause cancer.
+When transcribed and translated, a protein with the same name is formed.
+It leads to the formation of abnormal white blood cells as described in the next section.
+Therefore, BCR::ABL1 is an important biomarker in cancer patients.
+Why that chromosome change occurs is thus far not conclusively researched.
 
-\section{Cytometry}
+CML is one of the more treatable cancers with a 90 \% 5-year survival rate thanks to effective treatment~\cite{10.1001/jama.2025.0220}.
 
-The name comes from greek cytos meaning cell and metros meaning measurement.
-Different variables might be measured, such as cell size and count as well as type and many more.
-This is commonly done for blood cells through blood tests and is useful for detecting and monitoring diseases such as cancer and AIDS\@.
-Mass cytometry is mean to measure every single cell.
-
-\section{Tyrosine-Kinase Inhibitors}
+\section{Tyrosine Kinase Inhibitors}
 
 Energy is transported through the body by the molecule \gls{atp}.
 ATP is normally the donor of the phosphate group for which enzymes known as kinases catalyze the transfer to substrates.
-Tyrosine is an essential amino acid, one of the standard 20 in the body which synthesize proteins and the acceptor molecule of the phosphate group if \gls{tk} is involved.
-The adding of the phosphate group is like switching a certain cell function on or off.
-It is sensitive to mutation and can get stuck in the \"on\" position, causing unregulated growth and thereby cancer.
-How does that relate to CML??
-Therefore, some cancer cures, like the one for CML, are centered around \gls{tki}.
+
+Tyrosine is one of the standard 20 amino acids used to synthesize proteins in the body. 
+It is also the acceptor molecule of the phosphate group if \gls{tk} is involved, hence the name.
+
+The addition of the phosphate group is like switching a certain cell function on or off.
+It is sensitive to mutation and can become permanently active, as is the case for the BCR::ABL1 protein which also acts as TK.
+The constant activation causes unregulated growth and thus cancer.
+Therefore, modern cancer cures for CML are centered around \gls{tki}.
+
+\begin{figure}[htbp] \centering \includegraphics[width=0.8\textwidth]{./figures/Pathogenesis_CML_TKI.png} \caption{Formation of the Philadelphia chromosome through reciprocal translocation between chromosomes 9 and 22. Adapted from~\cite{10.1001/jama.2025.0220}.}\label{fig:philadelphia} \end{figure}
+
+\section{Cytometry}
+
+The name comes from Greek cytos meaning cell and metros meaning measurement.
+Different variables might be measured, such as cell size and count as well as cell type and many more.
+This is commonly done for blood cells through blood tests and is useful for detecting and monitoring diseases such as cancer and AIDS\@. Mass cytometry is meant to measure every single cell.
 
 \section{Contrastive Learning}
 
-Sometimes we want a model to be able to take two inputs and binarily classify if the inputs are alike or different.
-A common example to illustrate this is two images of bunnies being classified alike, whereas a bunny and a refridgerator should not be seen as in the same class.
+Sometimes we want a model to be able to take two inputs and determine whether they are alike or different.
+A common example to illustrate this is two images of bunnies being classified alike, whereas a bunny and a refrigerator should not be seen as in the same class.
 Contrastive Learning is the way of training a model to be able to complete this task as accurately as possible.
+For more information, read~\cite{HU2024128645}.
 
 \section{Deep Sets}
 
-Normally in machine learning, inputs are expected to be fixed-length vectors $v \in \R$, often containing some positional encoding (like the box in YOLO, for example).
+Normally in machine learning, inputs are expected to be fixed-length vectors $x \in \mathbb{R}^d$, often containing some positional encoding (like the box in YOLO, for example).
 A permutation of the values in the vector would hence often yield a different output.
-It is the defining characteristic of sets that the order of elements in it does not matter.
-If we want to conduct machine learning on sets like in this case on cytometry data, we must hence have objective functions which are permutation invariant.
-This is defined as follows
-\begin{definition}
-    
+However, it is one of the defining characteristic of sets that the order of elements in it does not matter.
+If we want to conduct machine learning on sets $x = \left\{x_1, \dots, x_M\right\}$ instead, like in this case on cytometry data, we must hence have objective functions which do not return different results depending on the order of elements in their input.
+In~\cite{NIPS2017_6931}, this is defined as follows:
+\begin{definition}[permutation invariance]
+    Let $f: 2^X \to \mathcal{Y}$ be a function. Then $f$ is said to be \emph{permutation invariant} if and only if for any permutation $\pi: \left\{1, \dots, M\right\} \to \left\{1, \dots, M\right\}$ we have that
+    \[f\left(\left\{x_1, \dots, x_M\right\}\right) = f\left(\left\{x_{\pi(1)}, \dots, x_{\pi(M)}\right\}\right)\]
 \end{definition}
-This is not trivial!
 
 \section{Set Transformer}
 
-Sometimes we want a model to be able to take two inputs and binarily classify if the inputs are alike or different.
-A common example to illustrate this is two images of bunnies being classified alike, whereas a bunny and a refridgerator should not be seen as in the same class.
-Contrastive Learning is the way of training a model to be able to complete this task as accurately as possible.
-
-In~\cite{NIPS2017_6931}, we can see that nothing.
+Is an attention-based neural network module defined by~\cite{pmlr-v97-lee19d}.
